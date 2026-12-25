@@ -22,3 +22,12 @@
 - **Actions → General** で GitHub 製 Actions のみ許可し、利用可能ならフル SHA 固定を必須化します。Workflow permissions は読み取り専用、PR 作成・承認は無効にします。
 - **Code security** で Dependency graph、Dependabot alerts と security updates を有効にします。版更新は [.github/dependabot.yml](dependabot.yml) で設定済みです。
 - CI 初回実行後、**Rules → Rulesets → New branch ruleset** で main を対象に Active、バイパスなしにします。削除と Force Push を禁止し、PR 必須（承認 0 件）で直接 Push を制限します。必須チェックに GitHub Actions の `CI result` を指定します。
+
+## HAOS 実機での確認
+
+- [接続手順](../voicevox/DOCS.md) に従い、`/version` と `/speakers` でバージョンと話者一覧を確認します。
+- HAOS 再起動後も接続できることを確認します。
+- CPU スレッド数を 1 にして保存し、アプリを再起動します。自動設定のログが消えることを確認します。
+- 管理用ホストシェルが使える場合は `docker exec <コンテナ名> printenv VV_CPU_NUM_THREADS` が `1` を返すことを確認します。
+- `-1`、`65`、非数値が拒否されることを確認し、既定の 0 に戻します。
+- ホストポートが空欄なら、LAN から HAOS の 50021 に接続できないことを確認します。
