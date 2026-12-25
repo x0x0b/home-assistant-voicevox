@@ -6,8 +6,10 @@ mutable=$(yq -r .environment.VV_DISABLE_MUTABLE_API voicevox/config.yaml)
 tmp=$(mktemp -d)
 name=voicevox-${tmp##*.}
 cleanup() {
-  if [[ -s "$tmp/cid" ]]; then docker rm -f "$(cat "$tmp/cid")" >/dev/null; fi
+  local cid=""
+  if [[ -s "$tmp/cid" ]]; then cid=$(cat "$tmp/cid"); fi
   rm -rf "$tmp"
+  if [[ -n "$cid" ]]; then docker rm -f "$cid" >/dev/null; fi
 }
 trap cleanup EXIT
 trap 'exit 1' HUP INT TERM
