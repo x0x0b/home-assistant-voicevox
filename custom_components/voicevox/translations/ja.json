@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "VOICEVOX Engine に接続",
+        "description": "アプリの「情報」にあるホスト名だけを入力します。ポートは 50021 です。",
+        "data": {"host": "ホスト名"}
+      },
+      "voice": {
+        "title": "読み上げる声を選択",
+        "data": {"voice": "話者とスタイル"}
+      }
+    },
+    "error": {
+      "invalid_host": "URL やポートを含めず、ホスト名だけを入力してください。",
+      "cannot_connect": "話者一覧を取得できません。ホスト名とアプリの起動状態を確認してください。"
+    },
+    "abort": {
+      "already_configured": "設定済みです。",
+      "reconfigure_successful": "設定を更新しました。"
+    }
+  },
+  "exceptions": {
+    "synthesis_failed": {"message": "音声を合成できません。VOICEVOX Engine の起動状態と話者設定を確認してください。"}
+  }
+}

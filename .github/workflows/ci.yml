@@ -28,6 +28,12 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           "$RUNNER_TEMP/actionlint"
           shellcheck .github/*.sh
+      - name: TTS 統合の構文検証
+        run: |
+          python3 -m compileall -q custom_components/voicevox tests
+          for file in custom_components/voicevox/{manifest,translations/*}.json; do
+            jq -e 'type == "object"' "$file" > /dev/null
+          done
       - name: App 設定と公式 manifest の検証
         run: bash .github/verify.sh
 

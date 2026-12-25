@@ -1,0 +1,15 @@
+{
+  "domain": "voicevox",
+  "name": "VOICEVOX",
+  "categories": ["ai_voice.speech"],
+  "codeowners": [],
+  "config_flow": true,
+  "connectivity": ["network"],
+  "dependencies": ["tts"],
+  "documentation": "https://github.com/x0x0b/home-assistant-voicevox",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to VOICEVOX Engine",
+        "description": "Enter only the hostname from the app's Info tab. The port is 50021.",
+        "data": {"host": "Hostname"}
+      },
+      "voice": {
+        "title": "Select the default voice",
+        "data": {"voice": "Speaker and style"}
+      }
+    },
+    "error": {
+      "invalid_host": "Enter a hostname without a scheme or port.",
+      "cannot_connect": "Cannot load speakers. Check the hostname and make sure the app is running."
+    },
+    "abort": {
+      "already_configured": "Already configured.",
+      "reconfigure_successful": "Settings updated."
+    }
+  },
+  "exceptions": {
+    "synthesis_failed": {"message": "Could not synthesize speech. Check the VOICEVOX Engine app and voice settings."}
+  }
+}
