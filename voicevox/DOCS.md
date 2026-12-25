@@ -1,8 +1,8 @@
-# VOICEVOX Engine の使い方
+# VOICEVOX Engine for Home Assistant の使い方
 
 ## 起動と接続
 
-1. 「設定 → アプリ → VOICEVOX Engine」で「起動」を押し、ログで起動を確認します。「起動時に開始」は既定で有効です。
+1. 「設定 → アプリ → VOICEVOX Engine for Home Assistant」で「起動」を押し、ログで起動を確認します。「起動時に開始」は既定で有効です。
 2. 「情報」のホスト名を確認します。表示がなければ、アプリのページ URL にある完全な ID の `_` を `-` に置き換えます（例 `xxxxxxxx_voicevox` → `xxxxxxxx-voicevox`）。先頭部分は実際の値を使ってください。
 3. Home Assistant Core や同じ内部ネットワークのアプリから `http://<ホスト名>:50021` に接続します。LAN の PC ではこの内部 DNS 名を使えません。
 

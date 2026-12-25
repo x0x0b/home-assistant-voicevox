@@ -1,4 +1,4 @@
-name: VOICEVOX Engine
+name: VOICEVOX Engine for Home Assistant
 version: "0.26.2"
 slug: voicevox
 description: Japanese text-to-speech engine for Home Assistant
