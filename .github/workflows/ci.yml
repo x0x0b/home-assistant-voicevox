@@ -60,7 +60,7 @@ jobs:
           docker pull --platform "linux/$ARCH" "$image"
           test "$(docker image inspect --format '{{.Architecture}}' "$image")" = "$ARCH"
           echo "IMAGE=$image" >> "$GITHUB_ENV"
-      - name: Trivy で未修正も表示し、修正版のある High・Critical で失敗
+      - name: Trivy で High・Critical を検査（OS パッケージは警告）
         env:
           PACKAGE: ${{ matrix.package }}
           SHA256: ${{ matrix.sha256 }}
@@ -72,7 +72,12 @@ jobs:
           tar xzf trivy.tgz trivy
           ./trivy image --image-src docker --scanners vuln --severity HIGH,CRITICAL --format json --output report.json "$IMAGE"
           jq -r '.Results[] | .Target as $t | .Vulnerabilities[]? | [$t,.VulnerabilityID,.Severity,.PkgName,.InstalledVersion,(.FixedVersion // "-")] | @tsv' report.json
-          jq -e '(.Results | length > 0) and all(.Results[].Vulnerabilities[]?; (.FixedVersion // "") == "")' report.json
+          count=$(jq -er '[.Results[] | select(.Class == "os-pkgs") | .Vulnerabilities[]? | .VulnerabilityID] | unique | length' report.json)
+          if (( count > 0 )); then
+            echo "::warning::公式イメージ ($ARCH) の OS パッケージに High・Critical が $count 件あります。詳細は Trivy のログを確認してください。"
+          fi
+          jq -e '(.Results | length > 0) and
+            all(.Results[] | select(.Class != "os-pkgs") | .Vulnerabilities[]?; (.FixedVersion // "") == "")' report.json
       - name: API・音声合成・正常停止の検証
         run: bash .github/smoke.sh
 

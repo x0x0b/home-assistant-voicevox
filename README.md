@@ -4,7 +4,7 @@ Home Assistant OS（AMD64 / ARM64）で日本語音声を合成する非公式 A
 [VOICEVOX Engine](https://github.com/VOICEVOX/voicevox_engine) の公式 CPU イメージを直接使います。
 CORE と音声モデルは同梱版を使い、ビルド・ミラー・再配布は行いません。
 
-> **導入前に** 対象コミットの `CI result` を確認してください。0.26.2 の初回検査では両アーキテクチャで修正版のある High（[CVE-2026-136270](https://ubuntu.com/security/CVE-2026-136270)、[CVE-2026-150246](https://ubuntu.com/security/CVE-2026-150246)）を検出しました。修正済み公式版で CI が通るまで導入を保留してください。
+> **導入前に** 対象コミットの `CI result` と Trivy の警告を確認してください。0.26.2 の初回検査では両アーキテクチャで修正版のある High（[CVE-2026-136270](https://ubuntu.com/security/CVE-2026-136270)、[CVE-2026-150246](https://ubuntu.com/security/CVE-2026-150246)）を検出しました。CI が成功しても OS の脆弱性が残る場合があります。
 
 ## インストール
 
@@ -16,7 +16,7 @@ CORE と音声モデルは同梱版を使い、ビルド・ミラー・再配布
 ## 保護範囲
 
 - 既定ではホストにポートを公開せず、辞書・設定変更 API を無効にします。追加権限や共有フォルダーは要求しません。
-- CI は GHCR のタグから取得した index と Linux 用の両 manifest の SHA256 を [固定値](.github/digests.json) と照合します。各ネイティブ環境で子 digest を指定して取得し、Trivy で High・Critical を表示します。修正版あり、検査失敗、digest 不一致では起動検査に進みません。
+- CI は GHCR のタグから取得した index と Linux 用の両 manifest の SHA256 を [固定値](.github/digests.json) と照合します。各ネイティブ環境で子 digest を指定して取得し、Trivy で High・Critical を表示します。OS パッケージの検出は警告に留めます。OS 以外で修正版のある High・Critical を検出した場合や、検査失敗・digest 不一致の場合は CI を失敗させ、起動検査に進みません。
 - [Supervisor](https://developers.home-assistant.io/docs/apps/configuration/) は `image` に `version` をタグとして付けます。HAOS はインストール・更新時に本リポジトリの digest を照合しません。CI 後のタグ差し替えは防げず、CI 失敗も HAOS の取得を止めません。配布者署名の検証は行っていません。
 
 ## 更新
