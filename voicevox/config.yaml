@@ -2,7 +2,7 @@ name: VOICEVOX Engine for Home Assistant
 version: "0.26.2"
 slug: voicevox
 description: Japanese text-to-speech engine for Home Assistant
-url: https://github.com/x0x0b/haos-voicevox
+url: https://github.com/x0x0b/home-assistant-voicevox
 arch:
   - amd64
   - aarch64

@@ -4,9 +4,9 @@ Home Assistant OS（AMD64 / ARM64）で [VOICEVOX Engine](https://github.com/VOI
 
 ## インストール
 
-[![Home Assistant にリポジトリを追加](https://my.home-assistant.io/badges/supervisor_store.svg)](https://my.home-assistant.io/redirect/supervisor_store/?repository_url=https%3A%2F%2Fgithub.com%2Fx0x0b%2Fhaos-voicevox)
+[![Home Assistant にリポジトリを追加](https://my.home-assistant.io/badges/supervisor_store.svg)](https://my.home-assistant.io/redirect/supervisor_store/?repository_url=https%3A%2F%2Fgithub.com%2Fx0x0b%2Fhome-assistant-voicevox)
 
-1. 上のボタンでリポジトリを追加します。手動の場合は「設定 → アプリ → アプリストア → ⋮ → リポジトリ」に `https://github.com/x0x0b/haos-voicevox` を入力します。
+1. 上のボタンでリポジトリを追加します。手動の場合は「設定 → アプリ → アプリストア → ⋮ → リポジトリ」に `https://github.com/x0x0b/home-assistant-voicevox` を入力します。
 2. アプリストアで「VOICEVOX Engine for Home Assistant」をインストールし、「起動」を押します。
 
 ## HAOS 内からの接続
