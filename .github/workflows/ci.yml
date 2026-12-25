@@ -1,0 +1,88 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 2'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: ワークフローの検証
+        run: |
+          cd "$RUNNER_TEMP"
+          version=1.7.12
+          curl -fsSL --retry 3 -o lint.tgz "https://github.com/rhysd/actionlint/releases/download/v$version/actionlint_${version}_linux_amd64.tar.gz"
+          echo '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  lint.tgz' | sha256sum -c -
+          tar xzf lint.tgz actionlint
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/actionlint"
+          shellcheck .github/*.sh
+      - name: App 設定と公式 manifest の検証
+        run: bash .github/verify.sh
+
+  engine:
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-26.04
+            package: 64bit
+            sha256: c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
+          - arch: arm64
+            runner: ubuntu-26.04-arm
+            package: ARM64
+            sha256: fd74c0251b136a68532f1cdbe38c3a52c2da1b4f11b0b81f643babfbc36ca595
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 検証済み digest で取得
+        run: |
+          digest=$(jq -er --arg arch "$ARCH" '.[$arch]' .github/digests.json)
+          image="$(yq -r .image voicevox/config.yaml)@$digest"
+          docker pull --platform "linux/$ARCH" "$image"
+          test "$(docker image inspect --format '{{.Architecture}}' "$image")" = "$ARCH"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+      - name: Trivy で未修正も表示し、修正版のある High・Critical で失敗
+        env:
+          PACKAGE: ${{ matrix.package }}
+          SHA256: ${{ matrix.sha256 }}
+        run: |
+          cd "$RUNNER_TEMP"
+          version=0.77.0
+          curl -fsSL --retry 3 -o trivy.tgz "https://github.com/aquasecurity/trivy/releases/download/v$version/trivy_${version}_Linux-$PACKAGE.tar.gz"
+          echo "$SHA256  trivy.tgz" | sha256sum -c -
+          tar xzf trivy.tgz trivy
+          ./trivy image --image-src docker --scanners vuln --severity HIGH,CRITICAL --format json --output report.json "$IMAGE"
+          jq -r '.Results[] | .Target as $t | .Vulnerabilities[]? | [$t,.VulnerabilityID,.Severity,.PkgName,.InstalledVersion,(.FixedVersion // "-")] | @tsv' report.json
+          jq -e '(.Results | length > 0) and all(.Results[].Vulnerabilities[]?; (.FixedVersion // "") == "")' report.json
+      - name: API・音声合成・正常停止の検証
+        run: bash .github/smoke.sh
+
+  result:
+    name: CI result
+    needs: [verify, engine]
+    if: always()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success")' <<< "$RESULTS"

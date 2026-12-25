@@ -1,0 +1,3 @@
+# actionlint 1.7.12 の組み込み一覧に未収録の GitHub ホストランナー
+self-hosted-runner:
+  labels: [ubuntu-26.04, ubuntu-26.04-arm]
