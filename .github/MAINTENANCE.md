@@ -34,6 +34,9 @@
 
 ## TTS 統合
 
+- Marketplace / HACS のカスタムリポジトリとして配布します。GitHub Releases を作らない場合は `main` の内容が配布されます。
+- GitHub の About で説明と Topics（例：`home-assistant`、`voicevox`、`tts`）を設定します。
+- `hacs.json` の最低バージョンは設定画面で使う `probatio` が Core に含まれる 2026.9 です。
 - `custom_components/voicevox/manifest.json` の版は Engine と独立しています。統合の更新時に上げます。
 - Home Assistant Core 2026.12.3 と標準の TTS 依存パッケージが入った開発環境で `python -m unittest discover -s tests` を実行します。
 - [読み上げテスト](../voicevox/DOCS.md) で TECHO5 から音が出ることを確認します。再構成で話者を変えて再度確認します。

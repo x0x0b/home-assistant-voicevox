@@ -34,6 +34,14 @@ jobs:
           for file in custom_components/voicevox/{manifest,translations/*}.json; do
             jq -e 'type == "object"' "$file" > /dev/null
           done
+      - name: Marketplace / HACS の配布構成を検証
+        run: |
+          test -f custom_components/voicevox/brand/icon.png
+          jq -e --slurpfile repo hacs.json '
+            .domain == "voicevox" and .name == $repo[0].name and
+            (.codeowners | length > 0) and (.issue_tracker == (.documentation + "/issues")) and
+            (.version | type == "string" and length > 0)
+          ' custom_components/voicevox/manifest.json
       - name: App 設定と公式 manifest の検証
         run: bash .github/verify.sh
 

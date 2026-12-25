@@ -14,16 +14,18 @@
 
 TECHO5 を ESPHome 統合に登録し、`media_player` があることを確認します。
 
-### 初回設定
+### TTS 統合の追加
 
-1. [このリポジトリ](https://github.com/x0x0b/home-assistant-voicevox) を ZIP で取得し、展開します。
-2. `custom_components/voicevox` フォルダーを Home Assistant の `/config/custom_components/` にコピーします。
-3. `/config/custom_components/voicevox/manifest.json` があることを確認します。
-4. Home Assistant を再起動します。
-5. 「設定 → デバイスとサービス → 統合を追加」で「VOICEVOX」を選びます。
-6. アプリのホスト名だけを入力し、話者とスタイルを選びます。
+Home Assistant 2026.9 以降が対象です。すでに統合を追加した場合は読み上げテストに進みます。
 
-話者の変更は統合の「再構成」から行えます。統合の更新時は手順 1〜4 を繰り返します。
+1. 「設定 → Marketplace → リンクから追加」または HACS の「⋮ → カスタムリポジトリ」を開きます。
+2. `https://github.com/x0x0b/home-assistant-voicevox` を追加します。種類は「統合」です。
+3. 「VOICEVOX」をダウンロードし、Home Assistant を再起動します。
+4. 「設定 → デバイスとサービス → 統合を追加」で「VOICEVOX」を選びます。
+5. アプリのホスト名だけを入力し、話者とスタイルを選びます。
+
+GitHub への接続を求められたら画面の案内に従ってください。
+話者は統合の「再構成」から変更できます。
 
 ### 読み上げテスト
 

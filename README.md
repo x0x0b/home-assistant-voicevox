@@ -2,17 +2,22 @@
 
 Home Assistant OS（AMD64 / ARM64）で [VOICEVOX Engine](https://github.com/VOICEVOX/voicevox_engine) の公式 CPU イメージをそのまま使える非公式アプリです。
 
-## インストール
+## 1. Engine アプリをインストール
 
 [![Home Assistant にリポジトリを追加](https://my.home-assistant.io/badges/supervisor_store.svg)](https://my.home-assistant.io/redirect/supervisor_store/?repository_url=https%3A%2F%2Fgithub.com%2Fx0x0b%2Fhome-assistant-voicevox)
 
 1. 上のボタンでリポジトリを追加します。手動の場合は「設定 → アプリ → アプリストア → ⋮ → リポジトリ」に `https://github.com/x0x0b/home-assistant-voicevox` を入力します。
 2. アプリストアで「VOICEVOX Engine for Home Assistant」をインストールし、「起動」を押します。
 
-## TECHO5 で読み上げる
+## 2. TTS 統合を追加する（読み上げ用）
 
-同梱の [TTS 統合](custom_components/voicevox) を別途インストールすると、`tts.speak` で読み上げられます。
-[設定手順と実行例](voicevox/DOCS.md) を参照してください。
+[![Marketplace / HACS で VOICEVOX を開く](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=x0x0b&repository=home-assistant-voicevox&category=integration)
+
+1. 上のボタンから「VOICEVOX」をダウンロードし、Home Assistant を再起動します。
+2. 「設定 → デバイスとサービス → 統合を追加」で「VOICEVOX」を選びます。
+3. アプリのホスト名を入力し、話者を選びます。
+
+[手動でのリポジトリ追加・TECHO5 での読み上げ例](voicevox/DOCS.md)
 
 ## HAOS 内からの接続
 
