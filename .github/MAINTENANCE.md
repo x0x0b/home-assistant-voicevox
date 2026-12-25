@@ -31,3 +31,9 @@
 - 管理用ホストシェルが使える場合は `docker exec <コンテナ名> printenv VV_CPU_NUM_THREADS` が `1` を返すことを確認します。
 - `-1`、`65`、非数値が拒否されることを確認し、既定の 0 に戻します。
 - ホストポートが空欄なら、LAN から HAOS の 50021 に接続できないことを確認します。
+
+## TTS 統合
+
+- `custom_components/voicevox/manifest.json` の版は Engine と独立しています。統合の更新時に上げます。
+- Home Assistant Core 2026.12.3 と標準の TTS 依存パッケージが入った開発環境で `python -m unittest discover -s tests` を実行します。
+- [読み上げテスト](../voicevox/DOCS.md) で TECHO5 から音が出ることを確認します。再構成で話者を変えて再度確認します。

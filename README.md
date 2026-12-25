@@ -9,6 +9,11 @@ Home Assistant OS（AMD64 / ARM64）で [VOICEVOX Engine](https://github.com/VOI
 1. 上のボタンでリポジトリを追加します。手動の場合は「設定 → アプリ → アプリストア → ⋮ → リポジトリ」に `https://github.com/x0x0b/home-assistant-voicevox` を入力します。
 2. アプリストアで「VOICEVOX Engine for Home Assistant」をインストールし、「起動」を押します。
 
+## TECHO5 で読み上げる
+
+同梱の [TTS 統合](custom_components/voicevox) を別途インストールすると、`tts.speak` で読み上げられます。
+[設定手順と実行例](voicevox/DOCS.md) を参照してください。
+
 ## HAOS 内からの接続
 
 アプリの「情報」でホスト名を確認します。HAOS 内から `http://<ホスト名>:50021/version` にアクセスしてバージョンが返れば、接続できています。
