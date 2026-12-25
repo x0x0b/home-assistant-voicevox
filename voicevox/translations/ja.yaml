@@ -1,0 +1,6 @@
+configuration:
+  VV_CPU_NUM_THREADS:
+    name: CPU スレッド数
+    description: 音声合成に使うスレッド数（0〜64）。0 で自動設定します。
+network:
+  50021/tcp: VOICEVOX HTTP API（認証なし。通常は空欄）

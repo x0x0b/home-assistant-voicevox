@@ -1,0 +1,20 @@
+name: VOICEVOX Engine
+version: "0.26.2"
+slug: voicevox
+description: Japanese text-to-speech engine for Home Assistant
+url: https://github.com/x0x0b/haos-voicevox
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+image: ghcr.io/voicevox/voicevox_engine
+legacy: true
+ports:
+  "50021/tcp": null
+environment:
+  VV_DISABLE_MUTABLE_API: "1"
+options:
+  VV_CPU_NUM_THREADS: 0
+schema:
+  VV_CPU_NUM_THREADS: int(0,64)

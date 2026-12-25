@@ -1,0 +1,6 @@
+configuration:
+  VV_CPU_NUM_THREADS:
+    name: CPU threads
+    description: Number of synthesis threads (0–64). Use 0 for automatic selection.
+network:
+  50021/tcp: VOICEVOX HTTP API (no authentication, normally leave blank)
